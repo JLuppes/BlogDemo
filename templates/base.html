@@ -1,14 +1,44 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Blog Site</title>
-    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}" />
-  </head>
-  <body>
-    <h1>My Blog Site</h1>
 
-    {% block content %} {% endblock content %}
-  </body>
+<head>
+  {# Metadata (gives the browser some information to help render the site) #}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  {# Title element is what shows in the browser tab #}
+  <title>{% block title %}Blog Site{% endblock title %}</title>
+
+  {# Style sheets that every page should inherit #}
+  {% block styles %}
+  <link rel="stylesheet" href="{{url_for('static', filename='styles/style.css')}}" />
+  <link rel="stylesheet" href="{{url_for('static', filename='styles/navbar.css')}}" />
+  {% endblock styles %}
+
+  {# Scripts can be included here if they use defer attribute #}
+  {% block headScripts %}
+  <script defer src="{{url_for('static', filename='scripts/navbar.js')}}"></script>
+  {% endblock headScripts %}
+
+  {# A block for pages to add their own head element data if needed #}
+  {% block headData %}
+  {% endblock headData %}
+</head>
+
+<body>
+  {# Add our navbar template code #}
+  {% include "components/navbar.html" %}
+
+  {# Site title can appear on every page #}
+  <h1>My Blog Site</h1>
+
+  {# Content block lets each page add their own content #}
+  {% block content %} {% endblock content %}
+
+  {# A scripts block so each page can add their own scripts #}
+  {% block scripts %}
+  {% endblock scripts %}
+
+</body>
+
 </html>
