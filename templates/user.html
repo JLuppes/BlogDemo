@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}
+User/{{super()}}
+{% endblock %}
+
+{% block content %}
+<h2>User Page</h2>
+Your email: {{current_user.email}}
+{% endblock content %}

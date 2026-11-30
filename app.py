@@ -45,7 +45,7 @@ def home():
 @app.route('/user')
 @auth_required()
 def userPage():
-    return render_template_string("Hello {{current_user.email}}")
+    return render_template('user.html')
 
 
 # one time setup
