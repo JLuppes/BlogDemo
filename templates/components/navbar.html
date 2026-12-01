@@ -2,44 +2,35 @@
   <div class="navbar__container">
     <a href="{{url_for('home')}}" class="navbar__brand">BlogBot</a>
 
-    <button
-      class="navbar__toggle"
-      id="navbarToggle"
-      aria-label="Toggle navigation"
-      aria-controls="navbarMenu"
-      aria-expanded="false"
-    >
+    <button class="navbar__toggle" id="navbarToggle" aria-label="Toggle navigation" aria-controls="navbarMenu"
+      aria-expanded="false">
       <span class="bar"></span>
     </button>
 
-    <nav
-      id="navbarMenu"
-      class="navbar__menu"
-      role="navigation"
-      aria-labelledby="navbarToggle"
-    >
+    <nav id="navbarMenu" class="navbar__menu" role="navigation" aria-labelledby="navbarToggle">
       <ul class="navbar__list">
         <li class="navbar__item">
-          <a
-            href="{{url_for('home')}}"
-            class="navbar__link {% if request.path == url_for('home') %}navbar__link--active active{% endif %}"
-            >Home</a
-          >
+          <a href="{{url_for('home')}}"
+            class="navbar__link {% if request.path == url_for('home') %}navbar__link--active active{% endif %}">Home</a>
+        </li>
+        {% if current_user.is_authenticated %}
+        <li class="navbar__item {% if request.path == url_for('userPage') %}navbar__link--active active{% endif %}">
+          <a href="{{url_for('userPage')}}" class="navbar__link">{{current_user.email}}</a>
         </li>
         <li
-          class="navbar__item {% if request.path == url_for('userPage') %}navbar__link--active active{% endif %}"
-        >
-          <a href="{{url_for('userPage')}}" class="navbar__link">User Page</a>
+          class="navbar__item navbar__item--cta {% if request.path == url_for('security.logout') %}navbar__link--active active{% endif %}">
+          <a href="{{url_for('security.logout')}}" class="navbar__link navbar__link--cta">Logout</a>
+        </li>
+        {% else %}
+        <li
+          class="navbar__item navbar__item--cta {% if request.path == url_for('security.register') %}navbar__link--active active{% endif %}">
+          <a href="{{url_for('security.register')}}" class="navbar__link navbar__link--cta">Register</a>
         </li>
         <li
-          class="navbar__item navbar__item--cta {% if request.path == url_for('security.login') %}navbar__link--active active{% endif %}"
-        >
-          <a
-            href="{{url_for('security.login')}}"
-            class="navbar__link navbar__link--cta"
-            >Login</a
-          >
+          class="navbar__item navbar__item--cta {% if request.path == url_for('security.login') %}navbar__link--active active{% endif %}">
+          <a href="{{url_for('security.login')}}" class="navbar__link navbar__link--cta">Login</a>
         </li>
+        {% endif %}
       </ul>
     </nav>
   </div>
